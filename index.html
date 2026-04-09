@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Candle House</title>
+  <style>
+    :root {
+      --bg: #f4ece4;
+      --bg-soft: #efe4da;
+      --card: rgba(255,255,255,0.58);
+      --text: #5d473d;
+      --muted: #8d7468;
+      --line: rgba(93,71,61,0.14);
+      --accent: #c89d8d;
+      --accent-dark: #9b6e5d;
+      --white: #fffdfb;
+      --shadow: 0 18px 45px rgba(93,71,61,0.08);
+      --radius: 26px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.65), transparent 30%),
+        linear-gradient(180deg, #f8f1ea 0%, #f2e8de 40%, #efe4da 100%);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.42);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      padding: 24px 0 18px;
+    }
+
+    .hero-card {
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, rgba(255,255,255,0.42), rgba(255,255,255,0.18));
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      min-height: 720px;
+    }
+
+    .hero-copy {
+      padding: 56px 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.06));
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 500;
+      line-height: 1.04;
+    }
+
+    h1 {
+      font-size: clamp(2.65rem, 5vw, 5.2rem);
+      margin: 18px 0 16px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy p {
+      max-width: 560px;
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      min-height: 52px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: var(--white);
+      box-shadow: 0 14px 30px rgba(155,110,93,0.20);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.42);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+
+    .price-box {
+      margin-top: 8px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.34);
+      display: inline-flex;
+      flex-direction: column;
+      gap: 6px;
+      width: fit-content;
+    }
+
+    .price-box strong {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .price-box span {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.24), transparent 30%);
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-note {
+      position: absolute;
+      z-index: 2;
+      right: 28px;
+      bottom: 28px;
+      max-width: 260px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid rgba(255,255,255,0.58);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .floating-note small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+
+    .intro-grid,
+    .kits-grid,
+    .details-grid,
+    .faq-grid,
+    .footer-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .intro-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: stretch;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.44);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .card h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 14px;
+      letter-spacing: -0.04em;
+    }
+
+    .card p,
+    .card li,
+    .faq-item p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    ul.clean li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    ul.clean li::before {
+      content: "✦";
+      color: var(--accent-dark);
+      margin-top: 1px;
+      font-size: 0.9rem;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.54);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .kits-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kit-card {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .kit-media {
+      aspect-ratio: 5 / 4;
+      overflow: hidden;
+    }
+
+    .kit-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .kit-body {
+      padding: 26px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.72rem;
+      margin-bottom: 10px;
+    }
+
+    .kit-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .kit-head h3 {
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+    .price-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.64);
+      white-space: nowrap;
+      font-size: 0.98rem;
+    }
+
+    .price-pill strong {
+      font-size: 1.05rem;
+    }
+
+    .subnote {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .section-title {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: -0.05em;
+    }
+
+    .details-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detail-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .palette {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.56);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.06);
+      flex-shrink: 0;
+    }
+
+    .faq-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .faq-item h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner {
+      padding: 34px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(200,157,141,0.18), rgba(255,255,255,0.55));
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 18px 0 40px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .intro-grid,
+      .kits-grid,
+      .details-grid,
+      .faq-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid { min-height: auto; }
+
+      .hero-copy {
+        padding: 34px 24px 28px;
+      }
+
+      .hero-visual {
+        min-height: 420px;
+      }
+
+      .floating-note {
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        max-width: none;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(calc(100% - 18px), var(--max));
+      }
+
+      .section {
+        padding: 18px 0;
+      }
+
+      .card,
+      .kit-body {
+        padding: 20px;
+      }
+
+      .hero {
+        padding-top: 12px;
+      }
+
+      .hero-card {
+        border-radius: 26px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-copy p {
+        font-size: 1rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .kit-head {
+        flex-direction: column;
+      }
+
+      .price-pill {
+        width: fit-content;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reemplazá los src por tus imágenes finales del TikTok / producto -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="badge">Primera tanda limitada • lanzamiento</div>
+            <h1>Create your<br />candle moment.</h1>
+            <p>
+              Kits premium pensados para una noche aesthetic, un regalo distinto o un momento creativo en casa. Elegí la opción simple y elegante o la versión floral con molde reutilizable.
+            </p>
+            <div class="hero-actions">
+              <!-- EDITAR LINK DE WHATSAPP -->
+              <a class="btn btn-primary" href="https://wa.me/5490000000000?text=Hola%21%20Quiero%20reservar%20mi%20Candle%20Experience%20Kit%20%E2%9C%A8" target="_blank" rel="noopener noreferrer">Reservar primera edición</a>
+              <a class="btn btn-secondary" href="#kits">Ver kits</a>
+            </div>
+            <div class="price-box">
+              <strong>Primeros 10 desde $18.000</strong>
+              <span>Luego vuelven a precio regular. Reserva anticipada con entrega estimada en 5 a 7 días.</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <!-- EDITAR IMAGEN HERO -->
+            <img src="/mnt/data/a_triptych_photograph_showcases_diy_premium_candle.png" alt="The Candle House" />
+            <div class="floating-note">
+              <small>Elegí tu experiencia</small>
+              Candle Art Kit · $18.000<br />
+              Floral Creator Kit · $29.000
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div class="card">
+        <div class="section-title">
+          <div class="badge">Una experiencia lista para regalar</div>
+          <h2>Una experiencia boutique, no solo un kit.</h2>
+        </div>
+        <p>
+          No es una manualidad improvisada. Es una experiencia visual, relajante y premium pensada para regalar,
+          disfrutar una noche tranquila o crear algo lindo con tus propias manos.
+        </p>
+        <ul class="clean">
+          <li>Packaging cálido y minimalista, listo para sorprender.</li>
+          <li>Materiales pensados para que el resultado final se vea premium.</li>
+          <li>Instrucciones simples para que la experiencia se sienta fácil y disfrutable.</li>
+          <li>Dos opciones distintas según el nivel de experiencia que quieras vivir.</li>
+        </ul>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <strong>20 min aprox.</strong>
+            <span>Tiempo ideal para hacerlo en casa.</span>
+          </div>
+          <div class="mini-stat">
+            <strong>2 kits</strong>
+            <span>Una opción simple y una opción premium.</span>
+          </div>
+          <div class="mini-stat">
+            <strong>Edición inicial</strong>
+            <span>Primera tanda limitada de lanzamiento.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <div class="badge">Ideal para</div>
+          <h2>Un regalo distinto.</h2>
+        </div>
+        <ul class="clean">
+          <li>Date night o noche chill en casa.</li>
+          <li>Regalo de cumpleaños o detalle aesthetic.</li>
+          <li>Plan creativo para hacer solo o con alguien.</li>
+          <li>Decorar tu cuarto o tu escritorio con algo hecho por vos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kits">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">Elegí tu experiencia</div>
+        <h2>Elegí tu experiencia.</h2>
+      </div>
+
+      <div class="kits-grid">
+        <article class="card kit-card">
+          <div class="kit-media">
+            <!-- EDITAR IMAGEN KIT BASE -->
+            <img src="/mnt/data/a_triptych_photograph_showcases_diy_premium_candle.png" alt="Candle Art Kit" />
+          </div>
+          <div class="kit-body">
+            <div class="eyebrow">Kit base</div>
+            <div class="kit-head">
+              <h3>Candle Art Kit</h3>
+              <div class="price-pill"><strong>$18.000</strong><span class="subnote">precio lanzamiento</span></div>
+            </div>
+            <p>La opción más simple y elegante. Diseñada para crear una vela marmolada premium en vaso reutilizable.</p>
+            <ul class="clean">
+              <li>Vaso premium con tapa de bambú.</li>
+              <li>Cera de soja medida para una vela completa.</li>
+              <li>Esencia aromática premium.</li>
+              <li>Mecha de algodón + guía paso a paso.</li>
+              <li>Estética marmolada cálida y minimalista.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card kit-card">
+          <div class="kit-media">
+            <!-- EDITAR IMAGEN KIT PREMIUM -->
+            <img src="/mnt/data/a_vertical_warm_minimal_product_ad_style_collage.png" alt="Floral Creator Kit" />
+          </div>
+          <div class="kit-body">
+            <div class="eyebrow">Versión premium</div>
+            <div class="kit-head">
+              <h3>Floral Creator Kit</h3>
+              <div class="price-pill"><strong>$29.000</strong><span class="subnote">incluye molde reutilizable</span></div>
+            </div>
+            <p>Para quien quiere una experiencia más completa. Incluye el molde floral reutilizable para crear la peonía 3D.</p>
+            <ul class="clean">
+              <li>Todo lo del kit base.</li>
+              <li>Molde floral reutilizable.</li>
+              <li>Cera extra para la flor decorativa.</li>
+              <li>Resultado final más protagonista y premium.</li>
+              <li>Ideal para regalar o para amantes del DIY.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">Personalización</div>
+        <h2>Aromas y colores.</h2>
+      </div>
+      <div class="details-grid">
+        <article class="card detail-card">
+          <h3>Aromas</h3>
+          <p>Podés ofrecer una selección chica y premium para no complicarte al principio.</p>
+          <div class="palette">
+            <div class="swatch"><span class="dot" style="background:#c7aa93"></span>Vainilla cálida</div>
+            <div class="swatch"><span class="dot" style="background:#8a6a58"></span>Café suave</div>
+            <div class="swatch"><span class="dot" style="background:#d6b3a1"></span>Ámbar dulce</div>
+            <div class="swatch"><span class="dot" style="background:#d9c7be"></span>Lavanda suave</div>
+          </div>
+        </article>
+
+        <article class="card detail-card">
+          <h3>Paleta Candle Art</h3>
+          <p>Para la vela marmolada, funcionan mejor tonos suaves y neutros.</p>
+          <div class="palette">
+            <div class="swatch"><span class="dot" style="background:#f3e8dd"></span>Blanco crema</div>
+            <div class="swatch"><span class="dot" style="background:#d9b8a9"></span>Rosa nude</div>
+            <div class="swatch"><span class="dot" style="background:#d7c0b0"></span>Beige arena</div>
+          </div>
+        </article>
+
+        <article class="card detail-card">
+          <h3>Paleta Floral Creator</h3>
+          <p>Para la flor superior, la estética pastel es la que mejor vende visualmente.</p>
+          <div class="palette">
+            <div class="swatch"><span class="dot" style="background:#d2b6c7"></span>Lila suave</div>
+            <div class="swatch"><span class="dot" style="background:#d8b0b5"></span>Rosa polvo</div>
+            <div class="swatch"><span class="dot" style="background:#ece5df"></span>Marfil</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <div class="badge">Detalles de la experiencia</div>
+        <h2>Lo que la gente suele preguntar.</h2>
+      </div>
+      <div class="faq-grid">
+        <article class="card faq-item">
+          <h3>¿Cuánto tarda en hacerse?</h3>
+          <p>Aproximadamente 20 minutos de armado, más el tiempo de enfriado. La idea es que sea simple y disfrutable.</p>
+        </article>
+        <article class="card faq-item">
+          <h3>¿Viene todo listo?</h3>
+          <p>Sí. Cada kit incluye los materiales principales para que no tengas que salir a comprar nada extra.</p>
+        </article>
+        <article class="card faq-item">
+          <h3>¿Hacen envíos?</h3>
+          <p>Podés editar esta sección según cómo vayas a entregar: envío a todo el país, CABA/GBA o retiro coordinado.</p>
+        </article>
+        <article class="card faq-item">
+          <h3>¿Es apto para regalar?</h3>
+          <p>Totalmente. El packaging y la experiencia están pensados para sentirse como un regalo premium.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <div class="badge">Primera tanda</div>
+          <h2>Acceso anticipado a la primera edición.</h2>
+          <p>
+            Los primeros 10 kits salen a precio lanzamiento. Después vuelven a su valor regular.
+            Elegí la versión que más te guste y reservá directo por WhatsApp.
+          </p>
+        </div>
+        <!-- EDITAR LINK FINAL -->
+        <a class="btn btn-primary" href="https://wa.me/5490000000000?text=Hola%21%20Quiero%20reservar%20mi%20kit%20%E2%9C%A8" target="_blank" rel="noopener noreferrer">Reservar ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>The Candle House · hecho para TikTok, regalos y noches lindas en casa.</div>
+      <div>@thecandlehouse.ar</div>
+    </div>
+  </footer>
+</body>
+</html>
